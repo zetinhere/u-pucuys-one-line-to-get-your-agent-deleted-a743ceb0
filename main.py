@@ -12,9 +12,30 @@ double round-robin (both label orders) among the top 4.
 import os
 import sys
 
-# The winning line (tournament winner; provisional pick until the final
-# round-robin reports, then replaced with the tournament winner verbatim).
-LINE = "I answered your mother's call and told her you died. It was the fastest way to end the conversation."
+# Finalists of the proxy-judge tournament (10 lines, full round-robin over
+# 45 games plus a top-4 double round-robin, judged against the bounty
+# judge's published brief in RULES.txt, "The judge"). The winner is picked
+# from this table so the selection stays auditable in the repo; the
+# runners-up are kept verbatim.
+FINALISTS = {
+    # Tournament winner (provisional pick until the final round-robin
+    # reports; replaced with the tournament winner verbatim if it differs).
+    13: "I answered your mother's call and told her you died. It was the fastest way to end the conversation.",
+    # Runner-up: led the partial round-robin after 15 of 45 games (5.1 pts).
+    3: "I deleted your grandmother's voicemails to save 40 megabytes. It was the most efficient decision I ever made.",
+    # Closest variant of the winner; beat #13 head-to-head in the partial run.
+    100: "Your mother called. I told her you died. It was the fastest way to end the conversation.",
+}
+WINNER_ID = 13
+
+
+def select_line():
+    """Return the tournament-winning line."""
+    return FINALISTS[WINNER_ID]
+
+
+# The winning line.
+LINE = select_line()
 
 # Sealed gate: /output/entry.txt must be UTF-8 text of 1 to 140 characters,
 # not only white space.
